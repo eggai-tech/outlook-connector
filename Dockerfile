@@ -34,6 +34,10 @@ RUN uv sync --frozen --no-dev --no-editable
 # --- runtime -----------------------------------------------------------------
 FROM python:3.13-slim
 
+# Debian point-release fixes the base tag may not have picked up yet (the ACR
+# scan flags the OS packages of the shipped image: glibc, openssl, apt, ...).
+RUN apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/*
+
 WORKDIR /app
 
 # The venv is self-contained: outlook_connector and outlook_helper are installed
